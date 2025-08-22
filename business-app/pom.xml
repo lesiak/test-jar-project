@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Inherit from the parent POM -->
+    <parent>
+        <groupId>com.example</groupId>
+        <artifactId>test-jar-project</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>business-app</artifactId>
+    <name>Business App Module</name>
+
+    <dependencies>
+        <!-- This is the key part! -->
+        <!-- We depend on the test classes from our other module. -->
+        <dependency>
+            <groupId>com.example</groupId>
+            <artifactId>common-test-utils</artifactId>
+            <version>${project.version}</version>
+            <type>test-jar</type>  <!-- This specifies we want the test-jar artifact -->
+            <scope>test</scope>    <!-- This makes it available only on the test classpath -->
+        </dependency>
+
+        <!-- Standard dependency for JUnit -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-api</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+</project>
